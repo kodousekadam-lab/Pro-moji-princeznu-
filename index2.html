@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro moji princeznu ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(180deg,#07111f,#140d28,#2b1035);
+    color:white;
+}
+
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-2;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:blink 2s infinite alternate;
+}
+
+@keyframes blink{
+    from{opacity:.2;}
+    to{opacity:1;}
+}
+
+.card{
+    width:90%;
+    max-width:700px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(255,255,255,.2);
+    animation:show 1s;
+}
+
+@keyframes show{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    color:#ff94b7;
+    margin-bottom:20px;
+    font-size:40px;
+}
+
+p{
+    font-size:20px;
+    line-height:1.8;
+}
+
+button{
+    margin-top:25px;
+    padding:15px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:50px;
+    background:#ff4f7d;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 20px #ff4f7d;
+}
+
+#letter{
+    display:none;
+    margin-top:30px;
+    animation:fade 1s;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.final{
+    margin-top:25px;
+    font-size:30px;
+    color:#ff9dbd;
+    font-weight:bold;
+}
+
+.heart{
+    position:fixed;
+    bottom:-30px;
+    color:#ff5c8f;
+    pointer-events:none;
+    animation:fly linear forwards;
+}
+
+@keyframes fly{
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="card">
+
+<h1>❤️ Pro mého broučka ❤️</h1>
+
+<p>
+Mám pro tebe malý vzkaz...
+</p>
+
+<button onclick="openLetter()">
+Otevři dopis 💌
+</button>
+
+<div id="letter">
+
+<p>
+Ahoj broučku,
+<br><br>
+
+chtěl jsem ti udělat malou radost a připomenout ti, jak moc pro mě znamenáš.
+<br><br>
+
+Ať je jakýkoliv den, chci, abys věděla, že na tebe vždycky myslím. Vždycky tu budu pro tebe, abych tě rozesmál, podpořil a byl po tvém boku.
+<br><br>
+
+Tvůj úsměv je to nejkrásnější, co znám, a pokaždé, když se usměješ, udělá to šťastnějším i mě.
+<br><br>
+
+Děkuju, že jsi součástí mého života. Jsem neskutečně rád, že tě mám.
+</p>
+
+<div class="final">
+❤️ Miluju tě, broučku. ❤️
+</div>
+
+</div>
+
+</div>
+
+<script>
+// Hvězdy
+const stars=document.querySelector(".stars");
+
+for(let i=0;i<180;i++){
+    const star=document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*100+"vh";
+    star.style.animationDelay=Math.random()*2+"s";
+    stars.appendChild(star);
+}
+
+// Otevření dopisu
+function openLetter(){
+    document.getElementById("letter").style.display="block";
+
+    for(let i=0;i<150;i++){
+        setTimeout(createHeart,i*35);
+    }
+}
+
+// Létající srdíčka
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*30)+"px";
+    heart.style.animationDuration=(3+Math.random()*4)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },7000);
+}
+</script>
+
+</body>
+</html>
